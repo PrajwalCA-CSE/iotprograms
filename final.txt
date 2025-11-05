@@ -1,0 +1,308 @@
+Program-1 
+void setup() { 
+  // put your setup code here, to run once: 
+pinMode(A2,OUTPUT); 
+pinMode(A3,OUTPUT); 
+pinMode(A4,OUTPUT); 
+pinMode(A5,OUTPUT); 
+pinMode(11,OUTPUT); 
+} 
+void loop() { 
+  // put your main code here, to run repeatedly: 
+digitalWrite(A2,HIGH); 
+delay(1000); 
+digitalWrite(A2,LOW); 
+delay(1000); 
+digitalWrite(A3,HIGH); 
+delay(1000); 
+digitalWrite(A3,LOW); 
+delay(1000); 
+digitalWrite(A4,HIGH); 
+delay(1000); 
+digitalWrite(A4,LOW); 
+delay(1000); 
+digitalWrite(A5,HIGH); 
+delay(1000); 
+digitalWrite(A5,LOW); 
+delay(1000); 
+digitalWrite(11,HIGH); 
+delay(1000); 
+digitalWrite(11,LOW); 
+delay(1000); 
+digitalWrite(A5,HIGH); 
+delay(1000); 
+digitalWrite(A5,LOW); 
+delay(1000); 
+digitalWrite(A4,HIGH); 
+delay(1000); 
+digitalWrite(A4,LOW); 
+delay(1000); 
+digitalWrite(A3,HIGH); 
+delay(1000); 
+digitalWrite(A3,LOW); 
+delay(1000); 
+} 
+
+
+Program-2 
+
+int pushButton=12; 
+int Relay=8; 
+void setup() { 
+  // Set all pins as output 
+  Serial.begin(9600); 
+  pinMode(pushButton, INPUT); 
+  pinMode(Relay, OUTPUT); 
+} 
+ 
+void loop() { 
+  int buttonState= digitalRead(pushButton); 
+  if(buttonState==1){ 
+    digitalWrite(Relay, HIGH); 
+  
+  } 
+  else{ 
+    digitalWrite(Relay, LOW); 
+  } 
+  Serial.println(buttonState); 
+  delay(100); 
+} 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Program-3 
+ 
+ 
+// Pin definitions 
+const int trig_pin = 6;   // Trigger pin for ultrasonic 
+const int echo_pin = 7;   // Echo pin for ultrasonic 
+const int buzzer   = 9;   // Buzzer connected to pin 9 
+ 
+// Variables 
+long timing; 
+int distance; 
+ 
+void setup()
+{ 
+  pinMode(echo_pin, INPUT); 
+  pinMode(trig_pin, OUTPUT); 
+  pinMode(buzzer, OUTPUT); 
+ 
+  digitalWrite(trig_pin, LOW); 
+  digitalWrite(buzzer, LOW); 
+ 
+  Serial.begin(9600); 
+} 
+ 
+void loop() { 
+  // Clear the trig pin 
+  digitalWrite(trig_pin, LOW); 
+  delayMicroseconds(2); 
+ 
+  // Trigger the sensor 
+  digitalWrite(trig_pin, HIGH); 
+  delayMicroseconds(10); 
+  digitalWrite(trig_pin, LOW); 
+ 
+  // Measure the echo response 
+  timing = pulseIn(echo_pin, HIGH); 
+ 
+  // Convert time into distance (in cm) 
+  distance = (timing * 0.034) / 2; 
+ 
+  // Print distance in cm and inches 
+Serial.print("Distance: "); 
+Serial.print(distance); 
+Serial.print(" cm | "); 
+Serial.print(distance / 2.54); 
+Serial.println(" in"); 
+// Buzzer alert if object is closer than 5 cm 
+if (distance <= 5) { 
+tone(buzzer, 1000);   // Play buzzer at 1kHz 
+} else { 
+noTone(buzzer);       
+// Stop buzzer 
+} 
+delay(500);  // Small delay between readings 
+} 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Program -4
+int relay_pin=8;
+void setup()
+{
+pinMode(Relay_pin, output);
+Serial.begin(9600);
+digitalWrite(Relay_pin , High);
+}
+void loop()
+{
+digitalWrite(Relay_pin, LOW);
+delay(2000);
+digitalWrite(Relay_pin, HIGH)
+delay(2000);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Program-5 
+ 
+const int sensorPin=A0; 
+const int ledPin=11; 
+int lightInit; 
+int lightVal; 
+void setup() { 
+  // put your setup code here, to run once: 
+  pinMode(ledPin, OUTPUT); 
+  lightInit=analogRead(sensorPin); 
+} 
+void loop(){ 
+  lightVal=analogRead(sensorPin); 
+ 
+  if (lightVal-lightInit<100){ 
+    digitalWrite(ledPin, LOW); 
+ 
+  } 
+  else{ 
+    digitalWrite(ledPin, HIGH); 
+  } 
+ 
+} 
+
+Program -6
+
+
+
+int soil_pin = 1;
+
+void setup() {
+  pinMode(soil_pin, INPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int moisture_value = analogRead(soil_pin);
+
+  Serial.print("Soil moisture value: ");
+  Serial.println(moisture_value);
+
+  delay(1000);
+}
+
+Program-7
+#include <SoftwareSerial.h>
+
+// Pins for UART mode
+#define PH_RX 4 // Arduino RX (to sensor TX)
+#define PH_TX 5  // Arduino TX (to sensor RX)
+
+// Pin for Analog mode
+#define PH_ANALOG A0
+
+// Calibration values for analog mode (adjust if needed)
+float acidVoltage = 3.00;    // Voltage at pH 4.0
+float neutralVoltage = 2.50; // Voltage at pH 7.0
+
+SoftwareSerial pHSerial(PH_RX, PH_TX); // RX, TX
+
+void setup() {
+  Serial.begin(9600);
+  pHSerial.begin(9600); // Most UART pH sensors use 9600 baud
+  Serial.println("Starting pH Sensor Test (Analog + UART)...");
+}
+
+void loop() {
+  // --------- Analog Reading ---------
+  int sensorValue = analogRead(PH_ANALOG);
+  float voltage = sensorValue * (5.0 / 1023.0);
+  float slope = (7.0 - 4.0) / (neutralVoltage - acidVoltage);
+  float pHValue = 7.0 - slope * (voltage - neutralVoltage);
+  Serial.print("[Analog] Voltage: ");
+  Serial.print(voltage, 3);
+  Serial.print(" V | pH: ");
+  Serial.println(pHValue, 2);
+  // --------- UART Reading ---------
+  if (pHSerial.available()) {
+    String pHData = pHSerial.readStringUntil('\n');
+    Serial.print("[UART] Raw Data: ");
+    Serial.println(pHData);
+  } else {
+    Serial.println("[UART] No data received");
+  }
+
+  Serial.println("-------------------------");
+  delay(1000);
+}
